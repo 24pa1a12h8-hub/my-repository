@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Form - Student Opportunity Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <div id="loader" class="loader-overlay" style="display:none;">
+    <div class="loader-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Submitting...</p>
+    </div>
+  </div>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>SOP</span>
+        </div>
+      </div>
+      <div class="sidebar-profile">
+        <img id="sidebarPhoto" src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff&size=80" alt="Profile" class="profile-avatar">
+        <h3 id="sidebarName">Student</h3>
+        <p id="sidebarEmail">student@email.com</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+        <a href="scholarships.html" class="nav-item"><i class="fas fa-graduation-cap"></i><span>Scholarships</span></a>
+        <a href="internships.html" class="nav-item"><i class="fas fa-briefcase"></i><span>Internships</span></a>
+        <a href="applications.html" class="nav-item"><i class="fas fa-file-alt"></i><span>My Applications</span></a>
+        <a href="help.html" class="nav-item"><i class="fas fa-question-circle"></i><span>Help Center</span></a>
+        <a href="#" class="nav-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1 id="formTitle">Application Form</h1>
+      </div>
+      <!-- Scholarship Application Form -->
+      <div id="scholarshipForm" class="application-form" style="display:none;">
+        <form onsubmit="event.preventDefault(); showReviewPage();">
+          <!-- Progress Steps -->
+          <div class="form-progress">
+            <div class="form-step active" data-step="1">
+              <div class="step-num">1</div>
+              <span>Personal</span>
+            </div>
+            <div class="form-step" data-step="2">
+              <div class="step-num">2</div>
+              <span>Education</span>
+            </div>
+            <div class="form-step" data-step="3">
+              <div class="step-num">3</div>
+              <span>Family</span>
+            </div>
+            <div class="form-step" data-step="4">
+              <div class="step-num">4</div>
+              <span>Documents</span>
+            </div>
+            <div class="form-step" data-step="5">
+              <div class="step-num">5</div>
+              <span>Additional</span>
+            </div>
+          </div>
+          <!-- Step 1: Personal Details -->
+          <div class="form-section active" id="step1">
+            <h2><i class="fas fa-user"></i> Personal Details</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="appFullName">Full Name *</label>
+                <input type="text" id="appFullName" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="dateOfBirth">Date of Birth *</label>
+                <input type="date" id="dateOfBirth" required>
+              </div>
+              <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="appPhone">Phone Number *</label>
+                <input type="tel" id="appPhone" required placeholder="10-digit phone number" pattern="[0-9]{10}">
+              </div>
+              <div class="form-group">
+                <label for="appEmail">Email *</label>
+                <input type="email" id="appEmail" required placeholder="Your email address">
+              </div>
+              <div class="form-group full-width">
+                <label for="appAddress">Address *</label>
+                <textarea id="appAddress" rows="2" required placeholder="Enter your full address"></textarea>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveScholarshipDraft()">Save</button>
+            </div>
+             
+          </div>
+          <!-- Step 2: Education Details -->
+          <div class="form-section" id="step2">
+            <h2><i class="fas fa-graduation-cap"></i> Education Details</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="currentCourse">Current Course *</label>
+                <input type="text" id="currentCourse" required placeholder="e.g., B.Tech Computer Science">
+              </div>
+              <div class="form-group">
+                <label for="appCollegeName">College Name *</label>
+                <input type="text" id="appCollegeName" required placeholder="Enter college name">
+              </div>
+              <div class="form-group">
+                <label for="yearOfStudy">Year of Study *</label>
+                <select id="yearOfStudy" required>
+                  <option value="">Select year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                  <option value="5th Year">5th Year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="previousMarks">Previous Academic Marks *</label>
+                <input type="text" id="previousMarks" required placeholder="e.g., 85%">
+              </div>
+              <div class="form-group">
+                <label for="cgpa">CGPA or Percentage *</label>
+                <input type="text" id="cgpa" required placeholder="e.g., 8.5 or 85%">
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveScholarshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 3: Family Details -->
+          <div class="form-section" id="step3">
+            <h2><i class="fas fa-users"></i> Family Details</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fatherName">Father's Name *</label>
+                <input type="text" id="fatherName" required placeholder="Enter father's name">
+              </div>
+              <div class="form-group">
+                <label for="motherName">Mother's Name *</label>
+                <input type="text" id="motherName" required placeholder="Enter mother's name">
+              </div>
+              <div class="form-group">
+                <label for="occupation">Parent's Occupation *</label>
+                <input type="text" id="occupation" required placeholder="e.g., Government Employee">
+              </div>
+              <div class="form-group">
+                <label for="annualIncome">Annual Family Income *</label>
+                <select id="annualIncome" required>
+                  <option value="">Select income range</option>
+                  <option value="Below 1 Lakh">Below 1 Lakh</option>
+                  <option value="1-3 Lakhs">1-3 Lakhs</option>
+                  <option value="3-5 Lakhs">3-5 Lakhs</option>
+                  <option value="5-8 Lakhs">5-8 Lakhs</option>
+                  <option value="8-10 Lakhs">8-10 Lakhs</option>
+                  <option value="Above 10 Lakhs">Above 10 Lakhs</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="familyMembers">Number of Family Members *</label>
+                <input type="number" id="familyMembers" required min="1" max="20" placeholder="e.g., 4">
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveScholarshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 4: Documents Upload -->
+          <div class="form-section" id="step4">
+            <h2><i class="fas fa-upload"></i> Documents Upload</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="studentPhoto">Student Photo *</label>
+                <input type="file" id="studentPhoto" accept="image/*" class="file-input" required>
+                <small class="form-hint">Passport size photo (JPG/PNG)</small>
+              </div>
+              <div class="form-group">
+                <label for="aadhaarCard">Aadhaar Card *</label>
+                <input type="file" id="aadhaarCard" accept=".pdf,image/*" class="file-input" required>
+                <small class="form-hint">PDF or Image</small>
+              </div>
+              <div class="form-group">
+                <label for="incomeCertificate">Income Certificate *</label>
+                <input type="file" id="incomeCertificate" accept=".pdf,image/*" class="file-input" required>
+                <small class="form-hint">PDF or Image</small>
+              </div>
+              <div class="form-group">
+                <label for="marksheet">Marksheet *</label>
+                <input type="file" id="marksheet" accept=".pdf,image/*" class="file-input" required>
+                <small class="form-hint">Previous semester/year marksheet</small>
+              </div>
+              <div class="form-group">
+                <label for="bonafideCertificate">Bonafide Certificate *</label>
+                <input type="file" id="bonafideCertificate" accept=".pdf,image/*" class="file-input" required>
+                <small class="form-hint">From your college</small>
+              </div>
+              <div class="form-group">
+                <label for="bankPassbook">Bank Passbook *</label>
+                <input type="file" id="bankPassbook" accept=".pdf,image/*" class="file-input" required>
+                <small class="form-hint">First page of passbook</small>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(5)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveScholarshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 5: Additional Questions -->
+          <div class="form-section" id="step5">
+            <h2><i class="fas fa-question-circle"></i> Additional Questions</h2>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="whyNeedScholarship">Why do you need this scholarship? *</label>
+                <textarea id="whyNeedScholarship" rows="4" required placeholder="Explain why you need this scholarship..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="careerGoals">What are your career goals? *</label>
+                <textarea id="careerGoals" rows="4" required placeholder="Describe your career aspirations..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="achievements">Any achievements or awards?</label>
+                <textarea id="achievements" rows="3" placeholder="List any achievements, awards, or extracurricular activities..."></textarea>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevStep(4)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-secondary" onclick="saveScholarshipDraft()">Save</button>
+              
+              <button type="button" class="btn btn-success" onclick="submitScholarshipApplication(event)"><i class="fas fa-paper-plane"></i> Submit Application</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- Internship Application Form -->
+      <div id="internshipForm" class="application-form" style="display:none;">
+        <form onsubmit="event.preventDefault(); showInternshipReview();">
+          <!-- Progress Steps -->
+          <div class="form-progress">
+            <div class="form-step active" data-step="1">
+              <div class="step-num">1</div>
+              <span>Basic Info</span>
+            </div>
+            <div class="form-step" data-step="2">
+              <div class="step-num">2</div>
+              <span>Education</span>
+            </div>
+            <div class="form-step" data-step="3">
+              <div class="step-num">3</div>
+              <span>Questions</span>
+            </div>
+            <div class="form-step" data-step="4">
+              <div class="step-num">4</div>
+              <span>Documents</span>
+            </div>
+          </div>
+          <!-- Step 1: Basic Details -->
+          <div class="form-section active" id="internStep1">
+            <h2><i class="fas fa-user"></i> Basic Details</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="internFullName">Full Name *</label>
+                <input type="text" id="internFullName" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="internEmail">Email *</label>
+                <input type="email" id="internEmail" required placeholder="Your email address">
+              </div>
+              <div class="form-group">
+                <label for="internPhone">Phone Number *</label>
+                <input type="tel" id="internPhone" required placeholder="10-digit phone number" pattern="[0-9]{10}">
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-primary" onclick="nextInternStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveInternshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 2: Education -->
+          <div class="form-section" id="internStep2">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="internDegree">Degree *</label>
+                <input type="text" id="internDegree" required placeholder="e.g., B.Tech, M.Tech, BBA">
+              </div>
+              <div class="form-group">
+                <label for="internCollege">College *</label>
+                <input type="text" id="internCollege" required placeholder="Enter college name">
+              </div>
+              <div class="form-group full-width">
+                <label for="internSkills">Skills *</label>
+                <textarea id="internSkills" rows="3" required placeholder="Enter your skills (comma separated)"></textarea>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevInternStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="nextInternStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveInternshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 3: Internship Questions -->
+          <div class="form-section" id="internStep3">
+            <h2><i class="fas fa-question-circle"></i> Internship Questions</h2>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="whyInternship">Why do you want this internship? *</label>
+                <textarea id="whyInternship" rows="4" required placeholder="Explain your motivation..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="relevantSkills">Describe your relevant skills *</label>
+                <textarea id="relevantSkills" rows="4" required placeholder="Describe skills relevant to this role..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="portfolioLink">Portfolio or GitHub Link</label>
+                <input type="url" id="portfolioLink" placeholder="https://github.com/yourusername">
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevInternStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="nextInternStep(4)">Next <i class="fas fa-arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="saveInternshipDraft()">Save</button>
+            </div>
+          </div>
+          <!-- Step 4: Documents -->
+          <div class="form-section" id="internStep4">
+            <h2><i class="fas fa-upload"></i> Upload Documents</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="internResume">Resume *</label>
+                <input type="file" id="internResume" accept=".pdf,.doc,.docx" class="file-input" required>
+                <small class="form-hint">PDF or DOC (Max 5MB)</small>
+              </div>
+              <div class="form-group">
+                <label for="internPortfolio">Portfolio (Optional)</label>
+                <input type="file" id="internPortfolio" accept=".pdf,.zip" class="file-input">
+                <small class="form-hint">PDF or ZIP</small>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" onclick="prevInternStep(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-secondary" onclick="saveInternshipDraft()">Save</button>
+              
+              <button type="button" class="btn btn-success" onclick="submitInternshipApplication(event)"><i class="fas fa-paper-plane"></i> Submit Application</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scholarships.js"></script>
+  <script src="js/internships.js"></script>
+  <script src="js/applications.js"></script>
+  <script>
+    // Determine form type from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const formType = urlParams.get('type');
+    document.addEventListener('DOMContentLoaded', () => {
+      if (formType === 'scholarship') {
+        document.getElementById('scholarshipForm').style.display = 'block';
+        document.getElementById('formTitle').textContent = 'Scholarship Application - ' + (sessionStorage.getItem('currentScholarshipName') || '');
+      } else if (formType === 'internship') {
+        document.getElementById('internshipForm').style.display = 'block';
+        document.getElementById('formTitle').textContent = 'Internship Application - ' + (sessionStorage.getItem('currentInternshipName') || '');
+      }
+      // Pre-fill user data
+      auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          const profile = await getUserProfile(user.uid);
+          if (profile) {
+            // Sidebar
+            const nameEl = document.getElementById('sidebarName');
+            const emailEl = document.getElementById('sidebarEmail');
+            if (nameEl) nameEl.textContent = profile.fullName || '';
+            if (emailEl) emailEl.textContent = profile.email || '';
+            // Pre-fill scholarship form
+            if (formType === 'scholarship') {
+              setVal('appFullName', profile.fullName);
+              setVal('appEmail', profile.email);
+              setVal('appPhone', profile.phone);
+              setVal('appCollegeName', profile.collegeName);
+            }
+            // Pre-fill internship form
+            if (formType === 'internship') {
+              setVal('internFullName', profile.fullName);
+              setVal('internEmail', profile.email);
+              setVal('internPhone', profile.phone);
+              setVal('internCollege', profile.collegeName);
+              setVal('internSkills', profile.skills);
+            }
+          }
+        }
+      });
+    });
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (el && val) el.value = val;
+    }
+    // Scholarship form navigation
+    let currentStep = 1;
+    function nextStep(step) {
+      document.getElementById('step' + currentStep).classList.remove('active');
+      document.getElementById('step' + step).classList.add('active');
+      updateProgress(step);
+      currentStep = step;
+      window.scrollTo(0, 0);
+    }
+    function prevStep(step) {
+      document.getElementById('step' + currentStep).classList.remove('active');
+      document.getElementById('step' + step).classList.add('active');
+      updateProgress(step);
+      currentStep = step;
+      window.scrollTo(0, 0);
+    }
+    function updateProgress(step) {
+      document.querySelectorAll('#scholarshipForm .form-step').forEach((el, i) => {
+        if (i + 1 <= step) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    }
+    // Internship form navigation
+    let currentInternStep = 1;
+    function nextInternStep(step) {
+      document.getElementById('internStep' + currentInternStep).classList.remove('active');
+      document.getElementById('internStep' + step).classList.add('active');
+      updateInternProgress(step);
+      currentInternStep = step;
+      window.scrollTo(0, 0);
+    }
+    function prevInternStep(step) {
+      document.getElementById('internStep' + currentInternStep).classList.remove('active');
+      document.getElementById('internStep' + step).classList.add('active');
+      updateInternProgress(step);
+      currentInternStep = step;
+      window.scrollTo(0, 0);
+    }
+    function updateInternProgress(step) {
+      document.querySelectorAll('#internshipForm .form-step').forEach((el, i) => {
+        if (i + 1 <= step) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    }
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

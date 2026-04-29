@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center - Student Opportunity Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>SOP</span>
+        </div>
+      </div>
+      <div class="sidebar-profile">
+        <img id="sidebarPhoto" src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff&size=80" alt="Profile" class="profile-avatar">
+        <h3 id="sidebarName">Student</h3>
+        <p id="sidebarEmail">student@email.com</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+        <a href="scholarships.html" class="nav-item"><i class="fas fa-graduation-cap"></i><span>Scholarships</span></a>
+        <a href="internships.html" class="nav-item"><i class="fas fa-briefcase"></i><span>Internships</span></a>
+        <a href="applications.html" class="nav-item"><i class="fas fa-file-alt"></i><span>My Applications</span></a>
+        <a href="help.html" class="nav-item active"><i class="fas fa-question-circle"></i><span>Help Center</span></a>
+        <a href="#" class="nav-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Help Center</h1>
+      </div>
+      <!-- FAQ Section -->
+      <div class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>How do I apply for a scholarship?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Navigate to the Scholarships page from the sidebar. Browse available scholarships and click "Apply Now" on the one that suits you. Fill in the required details in the application form, upload necessary documents, review your application, and submit.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>How do I apply for an internship?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Go to the Internships page from the sidebar. Browse available internships and click "Apply Now". Complete the application form with your details, upload your resume, review everything, and submit your application.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>How can I track my application status?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Go to "My Applications" from the sidebar. You can see all your scholarship and internship applications with their current status. Click "View" on any application to see the detailed progress tracker.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>What documents do I need for scholarship applications?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Typically, you'll need: Student Photo, Aadhaar Card, Income Certificate, Previous Marksheet, Bonafide Certificate from your college, and Bank Passbook (first page). Make sure all documents are clear and readable.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>Can I apply for multiple scholarships/internships?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Yes! You can apply for as many scholarships and internships as you want. Each application is tracked independently, so you can manage all your applications from the "My Applications" page.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>How do I edit my profile?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Go to the Profile page from the sidebar. You can update your personal details, education information, skills, upload a new resume, and change your profile photo. Click "Save Profile" after making changes.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>What are the different application statuses?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p><strong>Scholarships:</strong> Submitted &rarr; Under Verification &rarr; Approved/Rejected<br>
+              <strong>Internships:</strong> Applied &rarr; Under Review &rarr; Interview Scheduled &rarr; Selected/Rejected</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h3>How do I reset my password?</h3>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>On the Login page, enter your email address and click "Forgot Password?". A password reset link will be sent to your email. Follow the link to set a new password.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Contact Support -->
+      <div class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-envelope"></i> Contact Support</h2>
+        </div>
+        <div class="support-grid">
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>Email Support</h3>
+            <p>Send us an email and we'll get back to you within 24 hours.</p>
+            <a href="mailto:support@studentportal.com" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> support@studentportal.com
+            </a>
+          </div>
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h3>Phone Support</h3>
+            <p>Call us during business hours (Mon-Fri, 9 AM - 6 PM IST).</p>
+            <a href="tel:+911234567890" class="btn btn-outline">
+              <i class="fas fa-phone"></i> +91 1234567890
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Contact Form -->
+      <div class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-headset"></i> Send Us a Message</h2>
+        </div>
+        <form id="supportForm" onsubmit="submitSupportForm(event)" class="support-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="supportName">Your Name *</label>
+              <input type="text" id="supportName" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label for="supportEmail">Your Email *</label>
+              <input type="email" id="supportEmail" required placeholder="Enter your email">
+            </div>
+            <div class="form-group full-width">
+              <label for="supportSubject">Subject *</label>
+              <input type="text" id="supportSubject" required placeholder="What's this about?">
+            </div>
+            <div class="form-group full-width">
+              <label for="supportMessage">Message *</label>
+              <textarea id="supportMessage" rows="5" required placeholder="Describe your issue or question..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Load sidebar profile
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const profile = await getUserProfile(user.uid);
+        if (profile) {
+          const nameEl = document.getElementById('sidebarName');
+          const emailEl = document.getElementById('sidebarEmail');
+          if (nameEl) nameEl.textContent = profile.fullName || '';
+          if (emailEl) emailEl.textContent = profile.email || '';
+        }
+        // Pre-fill support form
+        const nameInput = document.getElementById('supportName');
+        const emailInput = document.getElementById('supportEmail');
+        if (nameInput) nameInput.value = user.displayName || '';
+        if (emailInput) emailInput.value = user.email || '';
+      }
+    });
+    function toggleFAQ(element) {
+      const faqItem = element.parentElement;
+      faqItem.classList.toggle('active');
+    }
+    async function submitSupportForm(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      const formData = {
+        name: document.getElementById('supportName').value,
+        email: document.getElementById('supportEmail').value,
+        subject: document.getElementById('supportSubject').value,
+        message: document.getElementById('supportMessage').value,
+        userId: user ? user.uid : 'anonymous',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      try {
+        await db.collection('supportRequests').add(formData);
+        showToast('Your message has been sent! We will get back to you soon.');
+        document.getElementById('supportForm').reset();
+      } catch (error) {
+        console.error('Error submitting support form:', error);
+        showToast('Error sending message. Please try again.', 'error');
+      }
+    }
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Student Opportunity Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <div id="loader" class="loader-overlay" style="display:none;">
+    <div class="loader-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Processing...</p>
+    </div>
+  </div>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>SOP Admin</span>
+        </div>
+      </div>
+      <div class="sidebar-profile">
+        <img src="https://ui-avatars.com/api/?name=Admin&background=DC2626&color=fff&size=80" alt="Admin" class="profile-avatar">
+        <h3>Admin</h3>
+        <p>admin@portal.com</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+        <a href="admin.html" class="nav-item active"><i class="fas fa-cog"></i><span>Admin Panel</span></a>
+        <a href="#" class="nav-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Admin Panel</h1>
+      </div>
+      <!-- Admin Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="addScholarship" onclick="switchAdminTab('addScholarship')">
+          <i class="fas fa-graduation-cap"></i> Add Scholarship
+        </button>
+        <button class="tab-btn" data-tab="addInternship" onclick="switchAdminTab('addInternship')">
+          <i class="fas fa-briefcase"></i> Add Internship
+        </button>
+        <button class="tab-btn" data-tab="manageApplications" onclick="switchAdminTab('manageApplications')">
+          <i class="fas fa-tasks"></i> Manage Applications
+        </button>
+      </div>
+      <!-- Add Scholarship -->
+      <div id="addScholarshipTab" class="tab-content active">
+        <div class="section">
+          <h2><i class="fas fa-plus-circle"></i> Add New Scholarship</h2>
+          <form id="addScholarshipForm" onsubmit="addScholarship(event)" class="admin-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="schName">Scholarship Name *</label>
+                <input type="text" id="schName" required placeholder="e.g., National Merit Scholarship">
+              </div>
+              <div class="form-group">
+                <label for="schProvider">Provider Name *</label>
+                <input type="text" id="schProvider" required placeholder="e.g., Ministry of Education">
+              </div>
+              <div class="form-group">
+                <label for="schAmount">Amount</label>
+                <input type="text" id="schAmount" placeholder="e.g., Rs. 50,000/year">
+              </div>
+              <div class="form-group">
+                <label for="schDeadline">Deadline *</label>
+                <input type="date" id="schDeadline" required>
+              </div>
+              <div class="form-group full-width">
+                <label for="schEligibility">Eligibility *</label>
+                <input type="text" id="schEligibility" required placeholder="e.g., Students with 80%+ marks">
+              </div>
+              <div class="form-group full-width">
+                <label for="schDescription">Description</label>
+                <textarea id="schDescription" rows="4" placeholder="Describe the scholarship..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Add Scholarship
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Add Internship -->
+      <div id="addInternshipTab" class="tab-content">
+        <div class="section">
+          <h2><i class="fas fa-plus-circle"></i> Add New Internship</h2>
+          <form id="addInternshipForm" onsubmit="addInternship(event)" class="admin-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="intCompany">Company Name *</label>
+                <input type="text" id="intCompany" required placeholder="e.g., TechCorp India">
+              </div>
+              <div class="form-group">
+                <label for="intRole">Role *</label>
+                <input type="text" id="intRole" required placeholder="e.g., Frontend Developer Intern">
+              </div>
+              <div class="form-group">
+                <label for="intDuration">Duration *</label>
+                <input type="text" id="intDuration" required placeholder="e.g., 3 months">
+              </div>
+              <div class="form-group">
+                <label for="intStipend">Stipend</label>
+                <input type="text" id="intStipend" placeholder="e.g., Rs. 15,000/month">
+              </div>
+              <div class="form-group">
+                <label for="intLocation">Location *</label>
+                <input type="text" id="intLocation" required placeholder="e.g., Bangalore (Remote)">
+              </div>
+              <div class="form-group full-width">
+                <label for="intDescription">Description</label>
+                <textarea id="intDescription" rows="4" placeholder="Describe the internship..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Add Internship
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Manage Applications -->
+      <div id="manageApplicationsTab" class="tab-content">
+        <div class="section">
+          <h2><i class="fas fa-tasks"></i> Manage Applications</h2>
+          <div class="admin-sub-tabs">
+            <button class="btn btn-sm btn-primary" onclick="loadAllScholarshipApps()">Scholarship Applications</button>
+            <button class="btn btn-sm btn-outline" onclick="loadAllInternshipApps()">Internship Applications</button>
+          </div>
+          <div id="adminApplicationsList" class="admin-applications">
+            <p class="no-data">Select a category above to view applications.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      document.getElementById(`${tab}Tab`).classList.add('active');
+    }
+    async function addScholarship(event) {
+      event.preventDefault();
+      try {
+        showLoader();
+        const data = {
+          name: document.getElementById('schName').value.trim(),
+          provider: document.getElementById('schProvider').value.trim(),
+          amount: document.getElementById('schAmount').value.trim(),
+          deadline: new Date(document.getElementById('schDeadline').value),
+          eligibility: document.getElementById('schEligibility').value.trim(),
+          description: document.getElementById('schDescription').value.trim(),
+          isActive: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        await db.collection('scholarships').add(data);
+        showToast('Scholarship added successfully!');
+        document.getElementById('addScholarshipForm').reset();
+      } catch (error) {
+        console.error('Error adding scholarship:', error);
+        showToast('Error adding scholarship', 'error');
+      } finally {
+        hideLoader();
+      }
+    }
+    async function addInternship(event) {
+      event.preventDefault();
+      try {
+        showLoader();
+        const data = {
+          company: document.getElementById('intCompany').value.trim(),
+          role: document.getElementById('intRole').value.trim(),
+          duration: document.getElementById('intDuration').value.trim(),
+          stipend: document.getElementById('intStipend').value.trim(),
+          location: document.getElementById('intLocation').value.trim(),
+          description: document.getElementById('intDescription').value.trim(),
+          isActive: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        await db.collection('internships').add(data);
+        showToast('Internship added successfully!');
+        document.getElementById('addInternshipForm').reset();
+      } catch (error) {
+        console.error('Error adding internship:', error);
+        showToast('Error adding internship', 'error');
+      } finally {
+        hideLoader();
+      }
+    }
+    async function loadAllScholarshipApps() {
+      const container = document.getElementById('adminApplicationsList');
+      container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+      try {
+        const snapshot = await db.collection('scholarshipApplications')
+          .orderBy('applicationDate', 'desc')
+          .get();
+        if (snapshot.empty) {
+          container.innerHTML = '<p class="no-data">No scholarship applications found.</p>';
+          return;
+        }
+        let html = '<div class="admin-table">';
+        html += '<div class="table-header"><div class="th">Applicant</div><div class="th">Program</div><div class="th">Date</div><div class="th">Status</div><div class="th">Action</div></div>';
+        snapshot.forEach(doc => {
+          const app = doc.data();
+          html += `
+            <div class="table-row">
+              <div class="td">${app.personalDetails?.fullName || 'N/A'}</div>
+              <div class="td">${app.programName || 'N/A'}</div>
+              <div class="td">${formatDate(app.applicationDate)}</div>
+              <div class="td"><span class="status-badge">${app.status}</span></div>
+              <div class="td">
+                <select onchange="updateApplicationStatus('scholarshipApplications', '${doc.id}', this.value)">
+                  <option value="">Change Status</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Verification">Under Verification</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading applications:', error);
+        container.innerHTML = '<p class="no-data">Error loading applications.</p>';
+      }
+    }
+    async function loadAllInternshipApps() {
+      const container = document.getElementById('adminApplicationsList');
+      container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+      try {
+        const snapshot = await db.collection('internshipApplications')
+          .orderBy('applicationDate', 'desc')
+          .get();
+        if (snapshot.empty) {
+          container.innerHTML = '<p class="no-data">No internship applications found.</p>';
+          return;
+        }
+        let html = '<div class="admin-table">';
+        html += '<div class="table-header"><div class="th">Applicant</div><div class="th">Program</div><div class="th">Date</div><div class="th">Status</div><div class="th">Action</div></div>';
+        snapshot.forEach(doc => {
+          const app = doc.data();
+          html += `
+            <div class="table-row">
+              <div class="td">${app.basicDetails?.fullName || 'N/A'}</div>
+              <div class="td">${app.programName || 'N/A'}</div>
+              <div class="td">${formatDate(app.applicationDate)}</div>
+              <div class="td"><span class="status-badge">${app.status}</span></div>
+              <div class="td">
+                <select onchange="updateApplicationStatus('internshipApplications', '${doc.id}', this.value)">
+                  <option value="">Change Status</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Interview Scheduled">Interview Scheduled</option>
+                  <option value="Selected">Selected</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading applications:', error);
+        container.innerHTML = '<p class="no-data">Error loading applications.</p>';
+      }
+    }
+    async function updateApplicationStatus(collection, docId, newStatus) {
+      if (!newStatus) return;
+      try {
+        await db.collection(collection).doc(docId).update({
+          status: newStatus,
+          lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast('Application status updated to: ' + newStatus);
+      } catch (error) {
+        console.error('Error updating status:', error);
+        showToast('Error updating status', 'error');
+      }
+    }
+    function showLoader() {
+      document.getElementById('loader').style.display = 'flex';
+    }
+    function hideLoader() {
+      document.getElementById('loader').style.display = 'none';
+    }
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

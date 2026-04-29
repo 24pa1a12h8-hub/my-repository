@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications - Student Opportunity Portal</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+<div id="loader" class="loader-overlay" style="display:none;">
+<div class="loader-spinner">
+<i class="fas fa-spinner fa-spin"></i>
+<p>Loading...</p>
+</div>
+</div>
+
+<div class="dashboard-layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+<div class="sidebar-header">
+<div class="logo">
+<i class="fas fa-graduation-cap"></i>
+<span>SOP</span>
+</div>
+</div>
+
+<div class="sidebar-profile">
+<img id="sidebarPhoto" src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff&size=80" class="profile-avatar">
+<h3 id="sidebarName">Student</h3>
+<p id="sidebarEmail">student@email.com</p>
+</div>
+
+<nav class="sidebar-nav">
+
+<a href="dashboard.html" class="nav-item">
+<i class="fas fa-home"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="profile.html" class="nav-item">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</a>
+
+<a href="scholarships.html" class="nav-item">
+<i class="fas fa-graduation-cap"></i>
+<span>Scholarships</span>
+</a>
+
+<a href="internships.html" class="nav-item">
+<i class="fas fa-briefcase"></i>
+<span>Internships</span>
+</a>
+
+<a href="applications.html" class="nav-item active">
+<i class="fas fa-file-alt"></i>
+<span>My Applications</span>
+</a>
+
+<a href="help.html" class="nav-item">
+<i class="fas fa-question-circle"></i>
+<span>Help Center</span>
+</a>
+
+<a href="#" class="nav-item logout" onclick="logout()">
+<i class="fas fa-sign-out-alt"></i>
+<span>Logout</span>
+</a>
+
+</nav>
+
+</aside>
+
+
+<!-- Main Content -->
+<main class="main-content">
+
+<div class="top-bar">
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+<i class="fas fa-bars"></i>
+</button>
+
+<h1>My Applications</h1>
+
+<div class="top-bar-actions">
+<a href="profile.html" class="profile-btn">
+<img src="https://ui-avatars.com/api/?name=S&background=4F46E5&color=fff&size=32">
+</a>
+</div>
+
+</div>
+
+
+<!-- Tabs -->
+<div class="tabs">
+
+<button class="tab-btn active" data-tab="scholarships" onclick="switchTab('scholarships')">
+<i class="fas fa-graduation-cap"></i>
+Scholarships
+</button>
+
+<button class="tab-btn" data-tab="internships" onclick="switchTab('internships')">
+<i class="fas fa-briefcase"></i>
+Internships
+</button>
+
+</div>
+
+
+<!-- Scholarship Applications -->
+<div id="scholarshipsTab" class="tab-content active">
+
+<div id="scholarshipApplicationsList">
+
+<div class="loading-spinner">
+<i class="fas fa-spinner fa-spin"></i>
+Loading...
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Internship Applications -->
+<div id="internshipsTab" class="tab-content">
+
+<div id="internshipApplicationsList">
+
+<div class="loading-spinner">
+<i class="fas fa-spinner fa-spin"></i>
+Loading...
+</div>
+
+</div>
+
+</div>
+
+
+</main>
+
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/applications.js"></script>
+
+<script>
+function toggleSidebar() {
+document.querySelector('.sidebar').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

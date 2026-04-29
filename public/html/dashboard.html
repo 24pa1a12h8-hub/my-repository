@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - Student Opportunity Portal</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- Loader -->
+<div id="loader" class="loader-overlay" style="display:none;">
+  <div class="loader-spinner">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Loading...</p>
+  </div>
+</div>
+
+
+<div class="dashboard-layout">
+
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+<div class="sidebar-header">
+<div class="logo">
+<i class="fas fa-graduation-cap"></i>
+<span>SOP</span>
+</div>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+
+
+<div class="sidebar-profile">
+<img id="sidebarPhoto"
+src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff&size=80"
+class="profile-avatar">
+
+<h3 id="sidebarName">Student</h3>
+<p id="sidebarEmail">student@email.com</p>
+</div>
+
+
+<nav class="sidebar-nav">
+
+<a href="dashboard.html" class="nav-item active">
+<i class="fas fa-home"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="profile.html" class="nav-item">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</a>
+
+<a href="scholarships.html" class="nav-item">
+<i class="fas fa-graduation-cap"></i>
+<span>Scholarships</span>
+</a>
+
+<a href="internships.html" class="nav-item">
+<i class="fas fa-briefcase"></i>
+<span>Internships</span>
+</a>
+
+<a href="applications.html" class="nav-item">
+<i class="fas fa-file-alt"></i>
+<span>My Applications</span>
+</a>
+
+<a href="help.html" class="nav-item">
+<i class="fas fa-question-circle"></i>
+<span>Help Center</span>
+</a>
+
+<!-- LOGOUT BUTTON -->
+<a href="/logout" class="nav-item logout" id="logoutBtn">
+<i class="fas fa-sign-out-alt"></i>
+<span>Logout</span>
+</a>
+
+</nav>
+
+</aside>
+
+
+
+<!-- Main Content -->
+<main class="main-content">
+
+
+<!-- Top Bar -->
+<div class="top-bar">
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+<i class="fas fa-bars"></i>
+</button>
+
+<h1>Dashboard</h1>
+
+<div class="top-bar-actions">
+<a href="profile.html" class="profile-btn">
+<img id="topBarPhoto"
+src="https://ui-avatars.com/api/?name=S&background=4F46E5&color=fff&size=32">
+</a>
+</div>
+
+</div>
+
+
+
+<!-- Stats -->
+<div class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-icon scholarship-icon">
+<i class="fas fa-graduation-cap"></i>
+</div>
+<div class="stat-info">
+<h3 id="totalScholarships">0</h3>
+<p>Scholarship Applications</p>
+</div>
+</div>
+
+
+<div class="stat-card">
+<div class="stat-icon internship-icon">
+<i class="fas fa-briefcase"></i>
+</div>
+<div class="stat-info">
+<h3 id="totalInternships">0</h3>
+<p>Internship Applications</p>
+</div>
+</div>
+
+
+<div class="stat-card">
+<div class="stat-icon approved-icon">
+<i class="fas fa-check-circle"></i>
+</div>
+<div class="stat-info">
+<h3 id="approvedScholarships">0</h3>
+<p>Approved Scholarships</p>
+</div>
+</div>
+
+
+<div class="stat-card">
+<div class="stat-icon selected-icon">
+<i class="fas fa-star"></i>
+</div>
+<div class="stat-info">
+<h3 id="selectedInternships">0</h3>
+<p>Selected Internships</p>
+</div>
+</div>
+
+</div>
+
+
+
+<!-- Recent Applications -->
+<div class="section">
+
+<div class="section-header">
+<h2><i class="fas fa-clock"></i> Recent Applications</h2>
+
+<a href="applications.html" class="btn btn-sm btn-outline">
+View All
+</a>
+</div>
+
+<div id="recentApplications" class="applications-list">
+<p class="no-data">
+No applications yet. Start exploring opportunities!
+</p>
+</div>
+
+</div>
+
+
+
+<!-- Recommended -->
+<div class="section">
+
+<div class="section-header">
+<h2><i class="fas fa-star"></i> Recommended Opportunities</h2>
+</div>
+
+<div id="suitableOpportunities" class="opportunities-grid">
+<p class="no-data">
+Check back later for personalized recommendations!
+</p>
+</div>
+
+</div>
+
+
+</main>
+</div>
+
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+
+<script src="../js/firebase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+
+
+<!-- Logout Script -->
+<script>
+
+document.getElementById("logoutBtn").addEventListener("click", function(e){
+
+e.preventDefault();
+
+firebase.auth().signOut()
+.then(function(){
+
+alert("Logged out successfully");
+
+window.location.href = "./login";
+
+})
+.catch(function(error){
+
+console.log(error);
+
+});
+
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Application - Student Opportunity Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <div id="loader" class="loader-overlay" style="display:none;">
+    <div class="loader-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Submitting application...</p>
+    </div>
+  </div>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>SOP</span>
+        </div>
+      </div>
+      <div class="sidebar-profile">
+        <img id="sidebarPhoto" src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff&size=80" alt="Profile" class="profile-avatar">
+        <h3 id="sidebarName">Student</h3>
+        <p id="sidebarEmail">student@email.com</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+        <a href="scholarships.html" class="nav-item"><i class="fas fa-graduation-cap"></i><span>Scholarships</span></a>
+        <a href="internships.html" class="nav-item"><i class="fas fa-briefcase"></i><span>Internships</span></a>
+        <a href="applications.html" class="nav-item"><i class="fas fa-file-alt"></i><span>My Applications</span></a>
+        <a href="help.html" class="nav-item"><i class="fas fa-question-circle"></i><span>Help Center</span></a>
+        <a href="#" class="nav-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Review Your Application</h1>
+      </div>
+      <div class="review-container">
+        <div class="review-notice">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p>Please review all your details carefully before submitting. You can go back to edit if needed.</p>
+        </div>
+        <!-- Scholarship Review -->
+        <div id="scholarshipReview" style="display:none;">
+          <div class="review-section">
+            <h3><i class="fas fa-user"></i> Personal Details</h3>
+            <div class="review-grid" id="reviewPersonal"></div>
+          </div>
+          <div class="review-section">
+            <h3><i class="fas fa-graduation-cap"></i> Education Details</h3>
+            <div class="review-grid" id="reviewEducation"></div>
+          </div>
+          <div class="review-section">
+            <h3><i class="fas fa-users"></i> Family Details</h3>
+            <div class="review-grid" id="reviewFamily"></div>
+          </div>
+          <div class="review-section">
+            <h3><i class="fas fa-question-circle"></i> Additional Questions</h3>
+            <div class="review-grid" id="reviewAdditional"></div>
+          </div>
+        </div>
+        <!-- Internship Review -->
+        <div id="internshipReview" style="display:none;">
+          <div class="review-section">
+            <h3><i class="fas fa-user"></i> Basic Details</h3>
+            <div class="review-grid" id="reviewInternBasic"></div>
+          </div>
+          <div class="review-section">
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div class="review-grid" id="reviewInternEducation"></div>
+          </div>
+          <div class="review-section">
+            <h3><i class="fas fa-question-circle"></i> Internship Questions</h3>
+            <div class="review-grid" id="reviewInternQuestions"></div>
+          </div>
+        </div>
+        <div class="review-actions">
+          <button class="btn btn-outline" onclick="goBackToEdit()">
+            <i class="fas fa-edit"></i> Edit Application
+          </button>
+          <button class="btn btn-primary btn-lg" onclick="submitFinalApplication()">
+            <i class="fas fa-paper-plane"></i> Submit Application
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const reviewType = urlParams.get('type');
+    document.addEventListener('DOMContentLoaded', () => {
+      auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          const profile = await getUserProfile(user.uid);
+          if (profile) {
+            const nameEl = document.getElementById('sidebarName');
+            const emailEl = document.getElementById('sidebarEmail');
+            if (nameEl) nameEl.textContent = profile.fullName || '';
+            if (emailEl) emailEl.textContent = profile.email || '';
+          }
+        }
+      });
+      if (reviewType === 'scholarship') {
+        document.getElementById('scholarshipReview').style.display = 'block';
+        loadScholarshipReview();
+      } else if (reviewType === 'internship') {
+        document.getElementById('internshipReview').style.display = 'block';
+        loadInternshipReview();
+      }
+    });
+    function loadScholarshipReview() {
+      const data = JSON.parse(sessionStorage.getItem('scholarshipFormData') || '{}');
+      // Personal Details
+      const personal = data.personalDetails || {};
+      document.getElementById('reviewPersonal').innerHTML = `
+        ${reviewItem('Full Name', personal.fullName)}
+        ${reviewItem('Date of Birth', personal.dateOfBirth)}
+        ${reviewItem('Gender', personal.gender)}
+        ${reviewItem('Phone', personal.phone)}
+        ${reviewItem('Email', personal.email)}
+        ${reviewItem('Address', personal.address)}
+      `;
+      // Education Details
+      const education = data.educationDetails || {};
+      document.getElementById('reviewEducation').innerHTML = `
+        ${reviewItem('Current Course', education.currentCourse)}
+        ${reviewItem('College Name', education.collegeName)}
+        ${reviewItem('Year of Study', education.yearOfStudy)}
+        ${reviewItem('Previous Marks', education.previousMarks)}
+        ${reviewItem('CGPA/Percentage', education.cgpa)}
+      `;
+      // Family Details
+      const family = data.familyDetails || {};
+      document.getElementById('reviewFamily').innerHTML = `
+        ${reviewItem("Father's Name", family.fatherName)}
+        ${reviewItem("Mother's Name", family.motherName)}
+        ${reviewItem('Occupation', family.occupation)}
+        ${reviewItem('Annual Income', family.annualIncome)}
+        ${reviewItem('Family Members', family.familyMembers)}
+      `;
+      // Additional
+      const additional = data.additionalQuestions || {};
+      document.getElementById('reviewAdditional').innerHTML = `
+        ${reviewItem('Why scholarship needed', additional.whyNeedScholarship)}
+        ${reviewItem('Career Goals', additional.careerGoals)}
+        ${reviewItem('Achievements', additional.achievements || 'N/A')}
+      `;
+    }
+    function loadInternshipReview() {
+      const data = JSON.parse(sessionStorage.getItem('internshipFormData') || '{}');
+      const basic = data.basicDetails || {};
+      document.getElementById('reviewInternBasic').innerHTML = `
+        ${reviewItem('Full Name', basic.fullName)}
+        ${reviewItem('Email', basic.email)}
+        ${reviewItem('Phone', basic.phone)}
+      `;
+      const edu = data.education || {};
+      document.getElementById('reviewInternEducation').innerHTML = `
+        ${reviewItem('Degree', edu.degree)}
+        ${reviewItem('College', edu.college)}
+        ${reviewItem('Skills', edu.skills)}
+      `;
+      const questions = data.internshipQuestions || {};
+      document.getElementById('reviewInternQuestions').innerHTML = `
+        ${reviewItem('Why this internship', questions.whyThisInternship)}
+        ${reviewItem('Relevant Skills', questions.relevantSkills)}
+        ${reviewItem('Portfolio/GitHub', questions.portfolioLink || 'N/A')}
+      `;
+    }
+    function reviewItem(label, value) {
+      return `
+        <div class="review-item">
+          <span class="review-label">${label}</span>
+          <span class="review-value">${value || 'Not provided'}</span>
+        </div>
+      `;
+    }
+    function goBackToEdit() {
+      window.history.back();
+    }
+    async function submitFinalApplication() {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Please login to submit', 'error');
+        return;
+      }
+      try {
+        showLoader();
+        if (reviewType === 'scholarship') {
+          const formData = JSON.parse(sessionStorage.getItem('scholarshipFormData') || '{}');
+          const applicationData = {
+            userId: user.uid,
+            scholarshipId: sessionStorage.getItem('currentScholarshipId'),
+            programName: sessionStorage.getItem('currentScholarshipName'),
+            ...formData,
+            status: 'Submitted',
+            applicationDate: firebase.firestore.FieldValue.serverTimestamp(),
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          await db.collection('scholarshipApplications').add(applicationData);
+        } else if (reviewType === 'internship') {
+          const formData = JSON.parse(sessionStorage.getItem('internshipFormData') || '{}');
+          const applicationData = {
+            userId: user.uid,
+            internshipId: sessionStorage.getItem('currentInternshipId'),
+            programName: sessionStorage.getItem('currentInternshipName'),
+            ...formData,
+            status: 'Applied',
+            applicationDate: firebase.firestore.FieldValue.serverTimestamp(),
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          await db.collection('internshipApplications').add(applicationData);
+        }
+        // Clear session data
+        sessionStorage.removeItem('scholarshipFormData');
+        sessionStorage.removeItem('internshipFormData');
+        showToast('Application submitted successfully!');
+        setTimeout(() => {
+          window.location.href = 'applications.html';
+        }, 1500);
+      } catch (error) {
+        console.error('Error submitting application:', error);
+        showToast('Error submitting application. Please try again.', 'error');
+      } finally {
+        hideLoader();
+      }
+    }
+    function showLoader() {
+      document.getElementById('loader').style.display = 'flex';
+    }
+    function hideLoader() {
+      document.getElementById('loader').style.display = 'none';
+    }
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
